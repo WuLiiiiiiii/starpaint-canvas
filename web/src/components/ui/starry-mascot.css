@@ -1,0 +1,41 @@
+.starry-mascot { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; }
+.starry-mascot-motion { position: absolute; inset: 0; }
+.starry-mascot-spatial { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.starry-mascot.is-spatial .starry-mascot-spatial { opacity: 1; }
+.starry-mascot.is-spatial > svg .starry-mascot-body { visibility: hidden; }
+.starry-mascot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* This character's motion is explicitly requested in both surfaces. Keep it
+   independent of the application's decorative-motion reduction. */
+.starry-mascot .starry-mascot-body { transform-origin: 50px 92px; animation: starry-hop 3.2s infinite; }
+.starry-mascot .starry-mascot-head { transform-origin: 50px 50px; animation: starry-turn 8.4s ease-in-out infinite; }
+.starry-mascot .starry-mascot-gaze { transform-origin: 50px 50px; animation: starry-look 8.4s ease-in-out infinite; }
+.starry-mascot .starry-mascot-eyes { transform-origin: 50px 50px; animation: starry-blink 4.7s ease-in-out infinite; }
+.starry-mascot .starry-mascot-shadow { transform-origin: 50px 95px; animation: starry-ground 3.2s infinite; }
+/* The overlay's reduced-motion rule uses !important and a single 1ms iteration.
+   Override only this explicitly animated character, never the rest of the UI. */
+.starry-mascot :is(.starry-mascot-body, .starry-mascot-head, .starry-mascot-gaze, .starry-mascot-eyes, .starry-mascot-shadow) { animation-iteration-count: infinite !important; }
+.starry-mascot .starry-mascot-body, .starry-mascot .starry-mascot-shadow { animation-duration: 3.2s !important; }
+.starry-mascot .starry-mascot-head, .starry-mascot .starry-mascot-gaze { animation-duration: 8.4s !important; }
+.starry-mascot .starry-mascot-eyes { animation-duration: 4.7s !important; }
+.starry-mascot:is(.is-paused, .is-offscreen) :is(.starry-mascot-body, .starry-mascot-head, .starry-mascot-gaze, .starry-mascot-eyes, .starry-mascot-shadow) { animation-play-state: paused; }
+/* The visible WebGL character already animates; its hidden SVG must not keep relaying out. */
+.starry-mascot.is-spatial > svg :is(.starry-mascot-body, .starry-mascot-head, .starry-mascot-gaze, .starry-mascot-eyes, .starry-mascot-shadow) { animation-play-state: paused; }
+@keyframes starry-hop {
+    0%, 8%, 47%, 100% { transform: translateY(0) scale(1); animation-timing-function: ease-in; }
+    13% { transform: translateY(2px) scale(1.08, .91); animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+    25% { transform: translateY(-13px) scale(.97, 1.04); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+    36% { transform: translateY(2px) scale(1.07, .93); animation-timing-function: ease-out; }
+    41% { transform: translateY(-4px) scale(.99, 1.02); animation-timing-function: ease-in; }
+}
+@keyframes starry-turn {
+    0%, 8%, 44%, 51%, 91%, 100% { transform: perspective(280px) rotateY(0) rotate(0); }
+    18%, 33% { transform: perspective(280px) rotateY(24deg) rotate(7deg); }
+    62%, 78% { transform: perspective(280px) rotateY(-24deg) rotate(-7deg); }
+}
+@keyframes starry-look {
+    0%, 8%, 44%, 51%, 91%, 100% { transform: translate(0, 0) scaleX(1); }
+    18%, 33% { transform: translate(11px, -2px) scaleX(.86); }
+    62%, 78% { transform: translate(-11px, 1px) scaleX(.86); }
+}
+@keyframes starry-blink { 0%, 32%, 36%, 75%, 79%, 100% { transform: scaleY(1); } 34%, 77% { transform: scaleY(.08); } }
+@keyframes starry-ground { 0%, 13%, 36%, 47%, 100% { transform: scaleX(1); opacity: .22; } 25% { transform: scaleX(.65); opacity: .1; } 41% { transform: scaleX(.85); opacity: .17; } }

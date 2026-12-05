@@ -1,0 +1,177 @@
+/* Homepage-only composition; other workspaces keep their existing chrome. */
+.app-workspace-shell.is-creation-workspace {
+    --cinema-nav-height: 76px;
+    --cinema-ground: #0a1016;
+    --cinema-ink: #f6f7f9;
+    --cinema-muted: #dbe3ec;
+    --cinema-line: rgb(237 243 250 / .22);
+    --cinema-panel: rgb(13 21 30 / .82);
+    --cinema-hover: rgb(230 240 255 / .12);
+    --cinema-glass-tint: rgb(14 24 35 / .32);
+    --cinema-glass-edge: rgb(245 250 255 / .18);
+    --cinema-glass-surface: var(--cinema-glass-tint);
+    --cinema-glass-shadow: 0 12px 28px rgb(0 7 14 / .2);
+    --cinema-glass-filter: blur(6px) saturate(150%) brightness(1.06);
+}
+.app-user-workspace .app-workspace-topbar.is-cinema-home {
+    --workspace-reference-topbar: var(--cinema-nav-height); --user-page-bg: var(--cinema-ground);
+    --user-ink: var(--cinema-ink); --user-ink-muted: var(--cinema-muted); --user-ink-soft: var(--cinema-muted);
+    --foreground: var(--cinema-ink); --muted-foreground: var(--cinema-muted);
+    --user-surface: var(--cinema-panel); --user-surface-muted: var(--cinema-hover); --user-surface-hover: var(--cinema-hover); --user-border: var(--cinema-line);
+    min-height: 76px; height: auto; gap: 28px; padding: 12px 32px; border: 0; background: var(--cinema-ground); color: var(--cinema-ink);
+}
+.app-user-workspace .app-workspace-stage:has(.creation-home.is-cinematic) { border-radius: 0; }
+.app-user-workspace .app-workspace-stage:has(.creation-home.is-cinematic) > .app-workspace-topbar.is-cinema-home {
+    position: absolute; inset: 0 0 auto; background: transparent !important;
+}
+.is-cinema-home :focus-visible { outline: 2px solid var(--cinema-ink); outline-offset: 4px; }
+.is-cinema-home .app-workspace-topbar-extension:empty { display: none; }
+.is-cinema-home:has(.creation-thread-toolbar) .creation-home-nav { display: none; }
+.creation-home-brand { display: inline-flex; flex-shrink: 0; align-items: center; gap: 12px; color: inherit; }
+.creation-home-brand .brand-logo-frame { width: 38px; height: 38px; border: 0; background: transparent; box-shadow: none; }
+.creation-home-brand-image { width: 100%; height: 100%; }
+.creation-home-brand strong { font-size: 22px; font-weight: 650; letter-spacing: .04em; }
+.creation-home-nav { display: flex; align-items: center; justify-content: center; gap: 30px; margin-inline: auto; white-space: nowrap; }
+.creation-home-nav > :is(a, button) { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; border: 0; padding: 4px 0; background: transparent; color: var(--cinema-muted); font-size: 14px; font-weight: 600; cursor: pointer; }
+.creation-home-nav > :is(a:hover, a[aria-current], button:hover) { color: var(--cinema-ink); }
+.app-user-workspace .is-cinema-home .creation-home-nav > button { padding-inline: 8px; margin-inline: -8px; border-radius: 999px; background: transparent; }
+.app-user-workspace .is-cinema-home .creation-home-nav > button:is(:hover, [aria-expanded="true"]) { background: var(--cinema-hover); color: var(--cinema-ink); }
+.app-user-workspace .is-cinema-home .creation-home-nav > button:focus-visible { outline: 2px solid var(--cinema-ink); outline-offset: 3px; }
+.creation-home-nav svg { width: 14px; height: 14px; }
+.creation-home-nav > .creation-blender-link { gap: 8px; padding-inline: 16px; border: 1px solid var(--cinema-line); border-radius: 999px; }
+.creation-home-nav > .creation-blender-link:hover { background: var(--cinema-hover); }
+.creation-home-more { display: grid; grid-template-columns: repeat(2, minmax(100px, 1fr)); gap: 4px; }
+.creation-home-more a { border-radius: var(--user-radius-control); padding: 10px 14px; color: var(--user-ink); }
+.creation-home-more a:hover { background: var(--user-surface-hover); }
+.app-user-workspace .is-cinema-home .app-workspace-topbar-actions { margin-left: 0; color: var(--cinema-ink); }
+.app-user-workspace .is-cinema-home .app-workspace-topbar-icon-button { border: 1px solid var(--cinema-line); border-radius: 50%; color: inherit; background: transparent; }
+.app-user-workspace .is-cinema-home .app-workspace-topbar-icon-button:hover { background: var(--cinema-hover); }
+.creation-home-brand:focus-visible, .creation-home-nav > :focus-visible, .creation-home-more a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+
+.creation-home.is-cinematic .creation-home-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 0 48px; }
+.creation-home.is-cinematic .creation-home-scroll > :not(.creation-launchpad) { width: min(1280px, calc(100% - 80px)); margin-inline: auto; }
+.creation-home.is-cinematic .creation-home-scroll > .creation-launchpad {
+    position: relative; isolation: isolate; display: flex; flex-direction: column;
+    width: 100%; max-width: none; min-height: 100svh; margin: 0;
+    overflow: hidden; padding: calc(24px + var(--cinema-nav-height)) 40px 68px; background: var(--cinema-ground);
+    color: var(--cinema-ink); color-scheme: dark;
+    --user-ink: var(--cinema-ink); --user-ink-muted: var(--cinema-muted);
+    --user-ink-soft: var(--cinema-muted); --user-surface: var(--cinema-panel);
+    --user-surface-hover: rgb(240 248 255 / .2); --user-surface-muted: rgb(230 240 255 / .12);
+    --creation-text: var(--cinema-ink); --creation-muted: var(--cinema-muted);
+    --creation-surface: var(--cinema-panel); --creation-border: var(--cinema-line);
+    --creation-border-strong: var(--cinema-ink); --creation-control-bg: var(--cinema-hover);
+    --creation-composer-border: 1px solid var(--cinema-line); --creation-home-writing-height: 76px;
+    --creation-suggest-margin: 16px 0 0; --creation-suggest-gap: 8px; --creation-suggest-height: 40px;
+    --creation-suggest-padding: 9px 14px; --creation-suggest-border: var(--cinema-glass-edge);
+    --creation-suggest-surface: transparent; --creation-suggest-hover: transparent;
+    --creation-suggest-radius: 999px; --creation-suggest-shadow: none;
+}
+.creation-cinema-backdrop { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.creation-cinema-backdrop :is(img, video) { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(.82) brightness(.8); }
+.creation-cinema-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 16 22 / .22), rgb(10 16 22 / .3) 45%, rgb(10 16 22 / .94)); }
+.creation-cinema-content { position: relative; width: min(880px, 100%); margin: auto; padding-block: 8px 28px; }
+.creation-cinema-mark { display: flex; justify-content: center; margin: 18px auto 8px; }
+.creation-cinema-mark .brand-logo-frame { width: 48px; height: 48px; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.creation-cinema-mark-image { width: 100%; height: 100%; object-fit: contain; }
+.creation-cinema-intro { margin: 0 0 18px; color: var(--cinema-ink); text-align: center; font-size: 14px; line-height: 1.6; }
+.app-user-workspace .is-cinematic .creation-composer-stage.is-home-mode > .creation-mode-tabs { width: min(360px, 100%); margin-bottom: 0; border: 1px solid var(--cinema-glass-edge); border-radius: 999px; background: var(--cinema-glass-surface); box-shadow: var(--cinema-glass-shadow); -webkit-backdrop-filter: var(--cinema-glass-filter); backdrop-filter: var(--cinema-glass-filter); }
+.app-user-workspace .is-cinematic .creation-mode-tabs .creation-mode-button { border-radius: 999px; }
+.app-user-workspace .is-cinematic .creation-mode-tabs .creation-mode-button { color: var(--cinema-muted); }
+.app-user-workspace .is-cinematic .creation-mode-tabs .creation-mode-button[aria-pressed="true"] { color: var(--cinema-ink); }
+.app-user-workspace .is-cinematic .creation-mode-tabs .creation-mode-indicator { border-radius: 999px; background: rgb(255 255 255 / .14); box-shadow: 0 3px 8px rgb(0 7 14 / .12); }
+.app-user-workspace .is-cinematic .creation-composer-shell {
+    --user-surface: transparent; --creation-composer-border: 0;
+    border: 1px solid var(--cinema-glass-edge); border-radius: 28px; background: var(--cinema-glass-surface); box-shadow: var(--cinema-glass-shadow);
+    -webkit-backdrop-filter: var(--cinema-glass-filter); backdrop-filter: var(--cinema-glass-filter);
+    transition: border-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+.app-user-workspace .is-cinematic .creation-composer-shell:focus-within { border-color: rgb(245 250 255 / .78); box-shadow: var(--cinema-glass-shadow), 0 0 0 2px rgb(235 245 255 / .18); }
+.is-cinematic .creation-composer-shell > [aria-hidden] { display: none; }
+.app-user-workspace .is-cinematic .creation-chat-composer { border-radius: 24px; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.app-user-workspace .is-cinematic .creation-chat-composer.is-empty .creation-chat-writing-surface { min-height: 76px; padding: 20px 24px 8px; }
+.app-user-workspace .is-cinematic .creation-chat-mention-container, .app-user-workspace .is-cinematic .creation-chat-mention-editor { min-height: 46px; }
+.app-user-workspace .is-cinematic .creation-chat-mention-editor { font-size: 16px; caret-color: var(--cinema-ink); }
+.app-user-workspace .is-cinematic .creation-chat-mention-editor:empty::before { color: var(--cinema-muted); opacity: 1; }
+.app-user-workspace .is-cinematic .creation-chat-mention-editor[aria-hidden="true"] { color: var(--cinema-muted) !important; opacity: 1 !important; }
+.app-user-workspace .is-cinematic .creation-chat-dock { gap: 12px; padding: 4px 14px 14px 20px; }
+.app-user-workspace .is-cinematic .creation-chat-control, .app-user-workspace .is-cinematic .creation-model-picker { color: var(--cinema-muted); }
+.app-product-workspace .is-cinematic .creation-submit.ant-btn .creation-submit-action { background: linear-gradient(160deg, rgb(255 255 255 / .97), rgb(223 235 248 / .82)); color: var(--cinema-ground); box-shadow: inset 0 1px 0 white, 0 3px 10px rgb(0 7 14 / .15); }
+.app-product-workspace .is-cinematic .creation-submit.ant-btn:not(:disabled):hover .creation-submit-action { background: white; }
+.app-product-workspace .is-cinematic .creation-submit.ant-btn:disabled .creation-submit-action { background: rgb(230 240 255 / .15); color: var(--cinema-muted); box-shadow: inset 0 1px 0 rgb(255 255 255 / .14); }
+.app-user-workspace .is-cinematic .creation-empty-suggest { display: flex !important; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; }
+.app-user-workspace .is-cinematic .creation-empty-suggest .suggest-card { display: inline-flex; flex: 0 0 auto; align-items: center; min-width: 0; width: auto; min-height: 40px !important; color: var(--cinema-ink); }
+.app-user-workspace .is-cinematic .suggest-card-hover { background: rgb(235 245 255 / .06); }
+.app-user-workspace .is-cinematic .suggest-card .suggest-icon { display: none; }
+.app-user-workspace .is-cinematic .suggest-copy strong { font-size: 13px; font-weight: 500; white-space: nowrap; }
+.app-user-workspace .is-cinematic .suggest-copy > span { display: none; }
+.is-cinematic .creation-start-heading { position: relative; width: 100%; margin: 24px 0 0; align-items: flex-end; }
+.is-cinematic .creation-start-heading h1 { max-width: 760px; font-size: clamp(30px, 3.5vw, 48px); font-weight: 650; letter-spacing: -.025em; line-height: 1.25; text-wrap: balance; }
+.is-cinematic .creation-start-heading p { margin-top: 12px; color: var(--cinema-muted); }
+.is-cinematic .creation-history-entry { border: 1px solid var(--cinema-glass-edge); border-radius: 999px; background: var(--cinema-glass-surface); color: var(--cinema-ink); box-shadow: var(--cinema-glass-shadow); -webkit-backdrop-filter: var(--cinema-glass-filter); backdrop-filter: var(--cinema-glass-filter); }
+.creation-cinema-background-tools { position: absolute; right: 40px; bottom: 24px; left: 40px; display: flex; justify-content: flex-end; align-items: center; gap: 14px; color: var(--cinema-muted); font-size: 11px; }
+.creation-cinema-background-tools a { color: inherit; text-underline-offset: 3px; }
+.creation-cinema-background-tools a:hover { text-decoration: underline; }
+.creation-cinema-background-tools :focus-visible { outline: 2px solid var(--cinema-ink); outline-offset: 4px; }
+.is-cinematic .creation-launchpad ::selection { color: var(--cinema-ground); background: var(--cinema-ink); }
+.app-user-workspace .is-cinematic .creation-agent-entry { grid-template-columns: minmax(0, 1fr); border-color: var(--cinema-glass-edge); border-radius: 28px; background: var(--cinema-glass-surface); box-shadow: var(--cinema-glass-shadow); -webkit-backdrop-filter: var(--cinema-glass-filter); backdrop-filter: var(--cinema-glass-filter); }
+.app-user-workspace .is-cinematic .creation-agent-copy :is(h2, p) { color: var(--cinema-ink); }
+.app-user-workspace .is-cinematic .creation-agent-orb { display: none; }
+
+/* Native backdrop blur avoids SVG/video compositing seams; content stays sharp. */
+.app-user-workspace .is-cinematic :is(.creation-mode-tabs, .creation-composer-shell, .suggest-card, .creation-agent-entry, .creation-history-entry) {
+    position: relative; isolation: isolate; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.app-user-workspace .is-cinematic :is(.creation-mode-tabs, .creation-composer-shell, .suggest-card, .creation-agent-entry, .creation-history-entry)::before {
+    content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none;
+    background: var(--cinema-glass-surface); -webkit-backdrop-filter: var(--cinema-glass-filter); backdrop-filter: var(--cinema-glass-filter);
+}
+.app-user-workspace .is-cinematic .suggest-card { transition: transform 300ms cubic-bezier(.2, .8, .2, 1); }
+.app-user-workspace .is-cinematic .suggest-card:active { transform: scale(.985); }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .creation-home.is-cinematic .creation-launchpad { --cinema-glass-tint: rgb(14 24 35 / .9); --user-surface-muted: rgb(14 24 35 / .9); }
+}
+@media (prefers-reduced-transparency: reduce) {
+    .creation-home.is-cinematic .creation-launchpad { --cinema-glass-tint: rgb(14 24 35 / .96); --user-surface-muted: rgb(14 24 35 / .96); --cinema-glass-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .app-user-workspace .is-cinematic :is(.creation-composer-shell, .suggest-card) { transition: none; }
+    .app-user-workspace .is-cinematic .suggest-card:active { transform: none; }
+}
+
+@media (max-width: 1000px) {
+    .app-user-workspace .app-workspace-topbar.is-cinema-home { gap: 16px; padding-inline: 24px; }
+    .creation-home-nav { gap: 18px; }
+    .creation-home-brand strong { font-size: 20px; }
+    .app-user-workspace .is-cinema-home .app-workspace-topbar-credit-pill { display: none; }
+}
+@media (max-width: 640px) {
+    .app-workspace-shell.is-creation-workspace { --cinema-nav-height: 108px; }
+    .app-user-workspace .app-workspace-topbar.is-cinema-home { flex-wrap: wrap; gap: 4px 12px; padding: 12px 16px 6px; }
+    .creation-home-brand { gap: 8px; }
+    .creation-home-brand .brand-logo-frame { width: 32px; height: 32px; }
+    .creation-home-brand strong { font-size: 18px; }
+    .app-user-workspace .is-cinema-home .app-workspace-topbar-actions { margin-left: auto; }
+    .creation-home-nav { order: 3; justify-content: space-between; width: 100%; gap: 8px; }
+    .creation-home-nav > .creation-blender-link { padding-inline: 9px; gap: 5px; }
+    .creation-home-nav > :is(a, button) { min-height: 40px; font-size: 13px; }
+    .creation-home.is-cinematic .creation-home-scroll > .creation-launchpad { min-height: 100svh; padding: calc(24px + var(--cinema-nav-height)) 20px 76px; }
+    .creation-cinema-content { padding-block: 12px 36px; }
+    .creation-cinema-mark { margin-top: 24px; }
+    .creation-cinema-intro { margin-bottom: 24px; font-size: 12px; }
+    .app-user-workspace .is-cinematic .creation-chat-composer.is-empty .creation-chat-writing-surface { padding-inline: 16px; }
+    .app-user-workspace .is-cinematic .creation-chat-dock { flex-wrap: wrap; padding-inline: 12px; }
+    .app-user-workspace .is-cinematic .creation-chat-controls { flex: 1 1 100%; max-width: 100%; flex-wrap: wrap; }
+    .app-user-workspace .is-cinematic .creation-submit.ant-btn { margin-left: auto; }
+    .is-cinematic .creation-start-heading { align-items: flex-start; gap: 12px; }
+    .is-cinematic .creation-start-heading h1 { font-size: 28px; }
+    .is-cinematic .creation-start-heading p { font-size: 12px; }
+    .creation-cinema-background-tools { right: 20px; left: 20px; bottom: 18px; font-size: 10px; }
+    .creation-home.is-cinematic .creation-home-scroll > :not(.creation-launchpad) { width: calc(100% - 40px); }
+}
+@media (max-width: 380px) {
+    .creation-home-nav { gap: 4px; }
+    .creation-home-nav > :is(a, button) { font-size: 12px; }
+    .creation-home-nav > .creation-blender-link { padding-inline: 6px; gap: 4px; }
+}
