@@ -1,8 +1,8 @@
 {
   "name": "starpaint-canvas",
-  "version": "0.1.0",
-  "description": "星绘画布、分镜与全自动成片。连接星绘本机工作区，调用影策开源画布 Agent 的原生制作能力。",
-  "repository": "https://github.com/ddcat-ai/open-ai-canvas",
+  "version": "0.1.1",
+  "description": "星绘画布 Agent：管理创作画布、素材、分镜和全自动成片工作流。",
+  "repository": "https://github.com/WuLiiiiiiii/starpaint-canvas",
   "license": "MIT",
   "requires_local_executor": true,
   "skills": "./skills/",

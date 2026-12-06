@@ -8,6 +8,7 @@ web/dist/
 /data/
 /logs/
 /canvas-agent-config/
+/plugins/starpaint-canvas/binding.local.json
 /.local/
 /.film-test-*/
 .env

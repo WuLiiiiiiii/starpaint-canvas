@@ -1,0 +1,12 @@
+{
+  "name": "starpaint-project",
+  "interface": { "displayName": "星绘画布" },
+  "plugins": [
+    {
+      "name": "starpaint-canvas",
+      "source": { "source": "local", "path": "./plugins/starpaint-canvas" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

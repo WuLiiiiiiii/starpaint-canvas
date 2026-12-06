@@ -30,10 +30,20 @@ node runtime/start-local.mjs
 
 如果 Codex 不在 PATH，启动前将 `STARPAINT_CODEX_EXE` 设置为自己的 `codex.exe` 完整路径。项目仅面向可信本机环境，不应直接暴露为公网免登录服务。
 
+## 连接 Codex MCP 插件
+
+完整的星绘 Codex 插件位于 [`plugins/starpaint-canvas`](plugins/starpaint-canvas)，包括插件清单、启动入口和整片制作技能。先完成上述项目依赖安装，在项目根目录执行：
+
+```powershell
+node runtime/install-codex-plugin.mjs
+```
+
+脚本使用 Codex 官方 marketplace 与 plugin 命令注册 `starpaint-canvas@starpaint-project`。它生成本机目录绑定（不进入 Git），不写入 API Key，也不修改全局审批规则。启动星绘后，在新的 Codex 对话中选择 **@星绘画布**，点击一键成片或输入完整剧本启动制作。插件通过本地 MCP 使用画布上下文、分镜、素材、原生制作规则、视频任务、质量检查与导出能力。若已经安装过另一份星绘插件，请只启用与当前运行目录对应的插件，避免同名 MCP 连接冲突。
+
 ## 测试
 
 ```powershell
-node --test runtime/film-launch.test.mjs
+node --test runtime/film-launch.test.mjs runtime/plugin-binding.test.mjs
 ```
 
 本地回归与媒体生成流程已进行测试；不同账号、模型供应商的额度与可用性需要各自核验。目前不支持音频输入的 Codex 模型不能完成声音语义的自动听审，成片仍可预览和导出，不会把未听审的音轨标记为已通过。
