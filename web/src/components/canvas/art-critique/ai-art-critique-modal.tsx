@@ -36,9 +36,6 @@ import { IconButton } from "@/components/ui/base/buttons";
 import { Callout } from "@/components/ui/product/callout";
 
 type AiArtCritiqueModalProps = {
-    startRequestId?: string;
-    restartRequested?: boolean;
-    onRunningChange?: (running: boolean) => void;
     node: CanvasNodeData | null;
     upstreamNodes: CanvasNodeData[];
     open: boolean;
@@ -62,7 +59,7 @@ type CanvasTheme = (typeof canvasThemes)[keyof typeof canvasThemes];
 type AiArtCritiqueView = "overview" | "detail";
 type ArtCritiquePromptStatus = "ready" | "pending" | "unavailable";
 
-export function AiArtCritiqueModal({ node, upstreamNodes, open, onClose, onUpdateState, startRequestId, restartRequested, onRunningChange }: AiArtCritiqueModalProps) {
+export function AiArtCritiqueModal({ node, upstreamNodes, open, onClose, onUpdateState }: AiArtCritiqueModalProps) {
     const theme = canvasThemes[useActiveTheme()];
     const effectiveConfig = useEffectiveConfig();
     const selectedCritiqueModel = effectiveConfig.textModel.trim();
@@ -85,7 +82,6 @@ export function AiArtCritiqueModal({ node, upstreamNodes, open, onClose, onUpdat
     const abortRef = useRef<AbortController | null>(null);
     const approvalRef = useRef<ApprovedToolExecution | null>(null);
     const [approvalState, setApprovalState] = useState<ApprovedToolExecutionState>({ busy: false });
-    const startedRequestRef = useRef<string | undefined>(undefined);
     const currentRunTargetRef = useRef("");
     currentRunTargetRef.current = `${getActiveUserScope()}:${node?.id || ""}:${currentFingerprint}`;
 
@@ -177,7 +173,6 @@ export function AiArtCritiqueModal({ node, upstreamNodes, open, onClose, onUpdat
         let critiqueRunId = resume ? state.critiqueRunId : undefined;
         const controller = new AbortController();
         abortRef.current = controller;
-        onRunningChange?.(true);
         const runTarget = currentRunTargetRef.current;
         const runScope = getActiveUserScope();
         const publishState = (next: ArtCritiqueNodeState) => {
@@ -272,17 +267,11 @@ export function AiArtCritiqueModal({ node, upstreamNodes, open, onClose, onUpdat
             if (approvalRef.current === approval) { approvalRef.current = null; setApprovalState({ busy: false }); }
             if (abortRef.current === controller) abortRef.current = null;
             setRunning(false);
-            onRunningChange?.(false);
         }
     };
 
     const progressStage = activeStage || visibleState.analysisStage || "preparing";
     const displayedModelLabel = visibleState.report?.modelLabel || configuredCritiqueModelLabel;
-    useEffect(() => {
-        if (!open || !node || !startRequestId || running || startedRequestRef.current === startRequestId) return;
-        startedRequestRef.current = startRequestId;
-        void runReview(Boolean(!restartRequested && state.critiqueRunId && state.status !== "completed" && state.sourceFingerprint === currentFingerprint && state.lastRunModel === selectedCritiqueModel));
-    }, [open, node?.id, startRequestId, running]);
 
     const modelStatusLabel = running ? "正在使用" : visibleState.report?.modelLabel ? "报告使用" : selectedCritiqueModel ? "待使用" : "需要配置";
     const modelStatusColor = selectedCritiqueModel || visibleState.report?.modelLabel ? theme.node.muted : "var(--status-warning)";

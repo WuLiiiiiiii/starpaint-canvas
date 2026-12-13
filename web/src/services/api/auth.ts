@@ -1,7 +1,7 @@
 import type { ModelChannel } from "@/stores/use-config-store";
 import type { CanvasDrawingEngineSetting } from "@/lib/canvas/canvas-drawing-engine";
 import type { FeatureAvailability } from "@/stores/use-user-store";
-import { http, apiBaseURL } from "@/services/api/request";
+import { http } from "@/services/api/request";
 import type { PublicLogicalModel } from "@/services/api/logical-models";
 
 

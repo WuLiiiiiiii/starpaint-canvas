@@ -102,7 +102,6 @@ export function deriveStoryboardPipelineProgress(scriptNode: CanvasNodeData, nod
             taskIds: [...new Set(segmentBindings.map((binding) => binding.taskId).filter((id): id is string => Boolean(id)))],
         };
     });
-    const imageNodes = pipelineRows.flatMap((item) => item.imageNode ? [item.imageNode] : []);
     const videoNodes = pipelineRows.flatMap((item) => item.videoNode ? [item.videoNode] : []);
     const videoNodeIds = new Set(videoNodes.map((node) => node.id));
     const linkedFinalNodes = nodes.filter((node) => node.type === CanvasNodeType.Video

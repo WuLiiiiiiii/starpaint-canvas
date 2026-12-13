@@ -7,7 +7,7 @@ import { resourceIdFromStorageKey } from "@/services/api/resources";
 import { NODE_DEFAULT_SIZE } from "@/constant/canvas";
 import { normalizeVideoDuration, normalizeVideoResolution } from "@/lib/video-generation-options";
 import { isSeedanceVideoConfig } from "@/lib/seedance-video";
-import { modelCapabilityConfigFor, workflowFieldCurrentValue, workflowFieldHasStoredValue, workflowFieldKey, workflowFieldRandomKey, workflowFieldSubmissionValue, workflowOutputSizeValue, workflowVideoFieldsFromJson } from "@/lib/model-capabilities";
+import { modelCapabilityConfigFor, workflowFieldCurrentValue, workflowFieldHasStoredValue, workflowFieldRandomKey, workflowFieldSubmissionValue, workflowOutputSizeValue, workflowVideoFieldsFromJson } from "@/lib/model-capabilities";
 import { modelRequestOptions, resolveCompatibleModel, resolveModelGenerationDefaults, resolveVideoOperation, type ModelGenerationDefaults, type ModelRequirements } from "@/lib/model-selection";
 import { imageMetadata } from "@/lib/canvas/canvas-generation-task-sync";
 import { ensureMediaNodeMinimumSize } from "@/lib/canvas/canvas-node-size";
@@ -510,7 +510,6 @@ export function buildGenerationConfig(config: AiConfig, node: CanvasNodeData | u
               },
           )
         : {};
-    const modeCapability = mode === "video" || mode === "audio" ? mode : "image";
     // 视频可选开关必须以当前模型的能力档案为准：全局默认（同步音频默认开启）直接发出去，
     // 会被后端合同拒绝，报“参数 同步音频 超出支持范围”。
     const videoProfile = modelCapabilityConfigFor(config, model).video;
@@ -574,7 +573,6 @@ export function resolveCanvasGenerationModel(config: AiConfig, model: string | u
 function applyWorkflowParameterValues(fields: WorkflowFieldMapping[] | undefined, values: Record<string, unknown>) {
     if (!fields?.length || !Object.keys(values).length) return fields;
     return fields.map((field) => {
-        const key = workflowFieldKey(field);
         const randomKey = workflowFieldRandomKey(field);
         const hasValue = workflowFieldHasStoredValue(field, values);
         const hasRandom = Object.prototype.hasOwnProperty.call(values, randomKey);

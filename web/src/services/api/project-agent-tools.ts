@@ -20,7 +20,7 @@ import {
     type ShotAssetReference,
 } from "./projects";
 import { normalizeAssetCategory, type AssetCategory } from "@/lib/asset-category";
-import { bindAgentCanvasProject, createAgentCanvasProject, getAgentProjectBootstrap, listAgentCanvasProjects, saveAgentProjectBootstrap, type AgentProjectBootstrap } from "@/lib/canvas/agent-canvas-project-io";
+import { bindAgentCanvasProject, createAgentCanvasProject, getAgentProjectBootstrap, listAgentCanvasProjects, saveAgentProjectBootstrap } from "@/lib/canvas/agent-canvas-project-io";
 
 export const projectAgentToolNames = [
     "project_get_context",

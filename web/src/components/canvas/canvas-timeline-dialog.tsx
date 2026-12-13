@@ -323,14 +323,6 @@ export function CanvasTimelineDialog({
         setSelectedClipId(null);
     };
 
-    const removeClip = (clipId: string) => {
-        applyDraft((current) => ({
-            ...current,
-            clips: current.clips.filter((clip) => clip.id !== clipId),
-        }));
-        if (selectedClipId === clipId) setSelectedClipId(null);
-    };
-
     const addNodeToTimeline = (targetNode: CanvasNodeData) => {
         const kind = targetNode.type === "video" ? "video" : targetNode.type === "audio" ? "audio" : null;
         if (!kind) return;

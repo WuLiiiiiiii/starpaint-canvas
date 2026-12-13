@@ -169,15 +169,6 @@ function canvasResourceReferenceMentionTokens(reference: CanvasResourceReference
     return [...new Set(tokens.filter(Boolean))];
 }
 
-function removeCanvasResourceReferenceTokens(prompt: string, references: CanvasResourceReference[]) {
-    return compactRemovedCanvasMentionPrompt(references.reduce((value, reference) => {
-        let next = value;
-        for (const token of canvasResourceReferenceMentionTokens(reference)) {
-            next = removeCanvasMentionToken(next, token);
-        }
-        return next;
-    }, prompt));
-}
 
 function rewriteCanvasPromptAfterReferenceChange(prompt: string, previousReferences: CanvasResourceReference[], nextReferences: CanvasResourceReference[]) {
     const previousCanvasReferences = canvasNodeBoundReferences(previousReferences);

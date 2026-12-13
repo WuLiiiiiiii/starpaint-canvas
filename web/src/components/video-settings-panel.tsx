@@ -2,7 +2,7 @@ import { type ReactNode } from "react";
 import { Switch } from "@/components/ui/base/switch";
 
 import { ImageSettingsTheme } from "@/components/image-settings-panel";
-import { boolConfig, isSeedanceFastModel, isSeedanceVideoConfig, normalizeSeedanceDuration, normalizeSeedanceRatio, normalizeSeedanceResolution, seedanceRatioOptions } from "@/lib/seedance-video";
+import { boolConfig, isSeedanceFastModel, isSeedanceVideoConfig, normalizeSeedanceDuration, normalizeSeedanceRatio, normalizeSeedanceResolution } from "@/lib/seedance-video";
 import { isHeihanAxonH3Video, isVolcengineArkVideoProtocol } from "@/lib/model-protocols";
 import { type CanvasTheme } from "@/lib/canvas-theme";
 import { formatVideoResolutionLabel, inferredVideoResolutionNeedsVerification, isVideoResolutionMatch, normalizeVideoDuration, videoDimensionsForRatioAndResolution, videoOutputMismatchHint, videoResolutionComparisonKey, VIDEO_DURATION_MIN, VIDEO_RESOLUTION_DEFAULT_HINT, VIDEO_RESOLUTION_DEFAULT_LABEL, VIDEO_RESOLUTION_INFERRED_HINT } from "@/lib/video-generation-options";

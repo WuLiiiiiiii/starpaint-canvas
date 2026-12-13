@@ -12,7 +12,7 @@ import { probeMediaDurationMs } from "@/lib/media-metadata";
 import { makeClipFromAsset } from "@/lib/timeline/asset-ingest";
 import { DEFAULT_AUDIO_TRACK_ID, DEFAULT_SUBTITLE_TRACK_ID, DEFAULT_VIDEO_TRACK_ID } from "@/lib/timeline/timeline-tracks";
 import { linkProjectAsset } from "@/services/api/projects";
-import { uploadResourceFile, type ResourceUploadMeta } from "@/services/api/resources";
+import { uploadResourceFile } from "@/services/api/resources";
 import { resolveMediaUrl } from "@/services/file-storage";
 import type { ProjectAsset } from "@/services/api/projects";
 import type { TimelineProject } from "@/types/timeline";

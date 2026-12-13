@@ -4,13 +4,11 @@ import { ModelIcon } from "@/components/model-picker";
 import { cn } from "@/lib/utils";
 import {
     modelDisplayName,
-    modelOptionName,
     resolveModelChannel,
     selectableModelsByCapability,
     type AiConfig,
     type ModelCapability,
 } from "@/stores/use-config-store";
-import { useUserStore } from "@/stores/use-user-store";
 
 type DefaultModelKey = "imageModel" | "videoModel" | "textModel" | "audioModel";
 
@@ -49,7 +47,6 @@ export function ModelDefaultGrid({ config, onChange }: { config: AiConfig; onCha
                                 {models.map((model) => {
                                     const channel = resolveModelChannel(config, model);
                                     const selected = config[group.modelKey] === model;
-                                    const cost = channel.modelCosts?.find((item) => item.model === modelOptionName(model));
                                     return (
                                         <button
                                             key={model}

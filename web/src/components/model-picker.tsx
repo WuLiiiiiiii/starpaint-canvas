@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { Check, ChevronDown, ChevronLeft, Coins, Info } from "lucide-react";
+import { Check, ChevronDown, ChevronLeft, Info } from "lucide-react";
 import { Popover } from "antd";
 
 import { canvasThemes, type CanvasTheme } from "@/lib/canvas-theme";
@@ -11,7 +11,6 @@ import { stripVideoDialogueSummary, videoDialogueSummary } from "@/lib/video-dia
 import { VIDEO_RESOLUTION_DEFAULT_LABEL } from "@/lib/video-generation-options";
 import { modelDisplayName, modelIcon, modelOptionName, resolveModelChannel, selectableModelsByCapability, type AiConfig, type ModelCapability } from "@/stores/use-config-store";
 import { useActiveTheme } from "@/stores/canvas/use-canvas-theme-store";
-import { useUserStore } from "@/stores/use-user-store";
 import { ModelLogo } from "@/components/model-logo";
 
 type ModelPickerProps = {
@@ -461,32 +460,6 @@ function pickerModelOptionLabel(config: AiConfig, model: string, showConfiguredM
     const channel = resolveModelChannel(config, model);
     return channel.scope === "system" ? pickerModelDisplayName(config, model, showConfiguredModelName) : `${displayName}（${channel.name}）`;
 }
-
-function tierResolutionLabel(value: string) {
-    const normalized = value.trim().toLowerCase() || "*";
-    return normalized === "*" ? "全部分辨率" : normalized.toUpperCase();
-}
-
-function tierDurationLabel(seconds: number) {
-    return seconds > 0 ? `${seconds} 秒` : "全部时长";
-}
-
-function tierSpecificationLabel(tier: NonNullable<NonNullable<AiConfig["channels"][number]["modelCosts"]>[number]["logicalVariants"]>[number]) {
-    const selector = tier.selector || {};
-    const operationLabels: Record<string, string> = { text_to_image: "文生图", image_to_image: "图生图", text_to_video: "文生视频", image_to_video: "图生视频", video_to_video: "视频生视频" };
-    const operation = selector.operation && selector.operation !== "*" ? operationLabels[selector.operation] || selector.operation : "";
-    const details = [
-        operation,
-        selector.quality && selector.quality !== "*" ? selector.quality.toUpperCase() : "",
-        selector.size && selector.size !== "*" ? selector.size : "",
-        tier.resolution !== "*" ? tierResolutionLabel(tier.resolution) : "",
-        tier.videoSeconds ? tierDurationLabel(tier.videoSeconds) : "",
-        selector.imageCount && selector.imageCount !== "*" ? `${selector.imageCount} 张参考图` : "",
-        selector.videoGenerateAudio === "true" ? "有声" : selector.videoGenerateAudio === "false" ? "无声" : "",
-    ].filter(Boolean);
-    return details.length ? details.join(" / ") : "默认规格";
-}
-
 
 function modelMenuMeta(model: string, capability?: ModelCapability): { description: string; time?: string } {
     const name = modelOptionName(model).toLowerCase();

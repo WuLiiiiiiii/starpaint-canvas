@@ -2,7 +2,7 @@ import { nanoid } from "nanoid";
 
 import { NODE_DEFAULT_SIZE } from "@/constant/canvas";
 import { workflowStarterPrompt } from "@/lib/prompts";
-import { CanvasNodeType, type CanvasNodeData, type CanvasNodeMetadata } from "@/types/canvas";
+import { CanvasNodeType, type CanvasNodeMetadata } from "@/types/canvas";
 import type { AiConfig } from "@/stores/use-config-store";
 import type { CanvasOperation, CanvasSnapshot } from "./canvas-operation-contract";
 import { createShortDramaPipeline } from "./canvas-short-drama";

@@ -52,7 +52,6 @@ type UseCanvasGenerationRetryOptions = {
 };
 
 const NODE_STATUS_LOADING = "loading" as const;
-const NODE_STATUS_SUCCESS = "success" as const;
 const NODE_STATUS_ERROR = "error" as const;
 
 export function useCanvasGenerationRetry({

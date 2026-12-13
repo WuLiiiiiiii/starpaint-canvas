@@ -2,7 +2,7 @@ import { DIRECTOR_TEMPLATES, type DirectorTemplateId } from "@/lib/canvas/direct
 import { createDirectorActor, createDirectorCamera, createDirectorLight, createDirectorObject, removeDirectorBoneKeyframe, removeDirectorKeyframe, touchDirectorScene, upsertDirectorBoneKeyframe, upsertDirectorKeyframe } from "@/lib/canvas/director/director-scene";
 import { resolveDirectorPlacement } from "@/lib/canvas/director/director-placement";
 import type { CanvasNodeData, Position } from "@/types/canvas";
-import type { DirectorCamera, DirectorCameraMove, DirectorHumanoidBone, DirectorKeyframe, DirectorLight, DirectorPrimitiveKind, DirectorScene, DirectorShot, DirectorShotSize, DirectorTransform, DirectorVec3 } from "@/types/director";
+import type { DirectorCamera, DirectorCameraMove, DirectorHumanoidBone, DirectorLight, DirectorPrimitiveKind, DirectorScene, DirectorShot, DirectorShotSize, DirectorTransform, DirectorVec3 } from "@/types/director";
 
 export type CanvasAgentDirectorShotPatch = Partial<Pick<DirectorShot, "name" | "duration" | "fps" | "shotSize" | "cameraMove" | "prompt" | "cameraId">>;
 export type CanvasAgentDirectorScenePatch = Partial<Pick<DirectorScene, "title" | "background" | "environmentIntensity" | "gridVisible">>;

@@ -130,7 +130,7 @@ function EditorTopBar({
     aiOpen: boolean;
     onToggleAi: () => void;
 }) {
-    const { project, history, isDirty, saving, saveError, undo, redo } = useEditorStoreContext();
+    const { history, isDirty, saving, saveError, undo, redo } = useEditorStoreContext();
     const canUndo = (history?.undoStack.length ?? 0) > 0;
     const canRedo = (history?.redoStack.length ?? 0) > 0;
 

@@ -3,7 +3,7 @@ import { App } from "antd";
 import { nanoid } from "nanoid";
 
 import { generationBatchStatus, isGenerationCostUncertainError } from "@/lib/canvas/canvas-generation-batch";
-import { buildGenerationConfig, createGenerationRetryContext, generationTaskMetadata, resetGenerationTaskMetadata } from "@/lib/canvas/canvas-project-generation";
+import { buildGenerationConfig, createGenerationRetryContext, resetGenerationTaskMetadata } from "@/lib/canvas/canvas-project-generation";
 import { generationPromptFingerprint, unchangedModeratedPrompt } from "@/lib/generation-error";
 import { batchRowClientOperationId, batchRowRequestFingerprint } from "@/lib/canvas/canvas-generation-batch-idempotency";
 import { listGenerationTasks } from "@/services/api/task-center";

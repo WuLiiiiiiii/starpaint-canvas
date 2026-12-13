@@ -1,5 +1,4 @@
 import { modelCapabilityConfigFor, videoDurationAllowed } from "@/lib/model-capabilities";
-import { resolveModelRequestConfig } from "@/stores/use-config-store";
 import type { ReferenceAudio, ReferenceVideo } from "@/types/media";
 import type { ReferenceImage } from "@/types/image";
 

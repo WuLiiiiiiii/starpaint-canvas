@@ -30,7 +30,7 @@ import { createGenerationTask, waitForGenerationTask } from "@/services/api/task
 import { skillRuntime } from "@/services/skill-runtime";
 import { StoryboardSubmissionUncertainError, submitStoryboardTask } from "@/services/storyboard-submission";
 import { createCanvasAgentStoryboardNodeOperations, type CanvasAgentStoryboardGenerationResult } from "@/pages/canvas/canvas-agent-storyboard-node-operations";
-import { preflightStoryboardMediaRows, type CanvasAgentStoryboardMediaGenerationInput, type CanvasAgentStoryboardMediaGenerationResult, type CanvasAgentStoryboardMediaPreflightInput, type CanvasAgentStoryboardMediaPreflightResult, type StoryboardMediaKind } from "@/pages/canvas/canvas-agent-storyboard-generation-preflight";
+import { preflightStoryboardMediaRows, type CanvasAgentStoryboardMediaGenerationInput, type CanvasAgentStoryboardMediaGenerationResult, type CanvasAgentStoryboardMediaPreflightInput, type CanvasAgentStoryboardMediaPreflightResult } from "@/pages/canvas/canvas-agent-storyboard-generation-preflight";
 import { getActiveUserScope } from "@/lib/user-scope";
 import { defaultConfig, modelDisplayName, resolveModelRequestConfig, useConfigStore, useEffectiveConfig } from "@/stores/use-config-store";
 import {

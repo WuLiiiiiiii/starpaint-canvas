@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Alert, App, Button, Form, Input, Segmented, Select, Switch, Tabs } from "antd";
 import { AdminModal } from "@/pages/admin/ui/overlays";
-import { FlaskConical, Plus } from "lucide-react";
+import { FlaskConical } from "lucide-react";
 import { ModelIconPicker } from "@/components/model-logo";
 import { ModelIcon } from "@/components/model-picker";
 import { ModelProtocolBrowser } from "@/components/model-protocol-browser";
@@ -41,12 +41,11 @@ export function ChannelModelEditor({
     const busyRef = useRef(false);
     const dirtyRef = useRef(false);
     const modelCapability = Form.useWatch("capability", form);
-    const modelProtocol = Form.useWatch("protocol", form);
+    Form.useWatch("protocol", form); // 协议变化时刷新下方依赖该字段的能力编辑器。
     const modelKey = Form.useWatch("modelKey", form) || "";
     const providerModelKey = Form.useWatch("providerModelKey", form) || "";
     const capabilityConfig = Form.useWatch("capabilityConfig", form);
     const modelEnabled = Form.useWatch("enabled", form) !== false;
-    const modelUpstream = String(providerModelKey || modelKey || "").trim();
     const busy = saving || testing;
 
     const requestClose = () => {

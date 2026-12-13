@@ -9,7 +9,7 @@ import { planChannelModelBatchUpdate } from "@/lib/channel-model-batch";
 import type { ChannelModelCatalogItem } from "@/lib/channel-model-catalog";
 import { modelProtocolDefinition, modelProtocolLabel, type ModelProtocol } from "@/lib/model-protocols";
 import { fetchPluginProviderCatalog } from "@/services/api/plugin-catalog";
-import { deleteAdminChannelModel, deleteAdminChannelModels, fetchAdminChannelModelCatalog, fetchAdminChannelModels, importAdminChannelModels, listAdminChannelModels, updateAdminChannelModel, type ChannelModel, type ChannelModelVariant } from "@/services/api/channel-models";
+import { deleteAdminChannelModel, deleteAdminChannelModels, fetchAdminChannelModelCatalog, fetchAdminChannelModels, importAdminChannelModels, listAdminChannelModels, updateAdminChannelModel, type ChannelModel } from "@/services/api/channel-models";
 import type { ModelChannel } from "@/stores/use-config-store";
 import { ChannelModelEditor } from "./channel-model-editor";
 import { AdminPageFrame } from "./admin-shell";

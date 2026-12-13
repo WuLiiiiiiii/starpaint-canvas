@@ -38,7 +38,6 @@ export default function EagleLibraryPage() {
     const [loading, setLoading] = useState(false);
     const [working, setWorking] = useState(false);
     const [error, setError] = useState("");
-    const [progress, setProgress] = useState("");
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(40);
     const [previewItem, setPreviewItem] = useState<ExternalAssetItem | null>(null);
@@ -116,8 +115,7 @@ export default function EagleLibraryPage() {
         setError("");
         let uploaded = 0;
         try {
-            for (const [index, file] of files.entries()) {
-                setProgress("正在写入 " + (index + 1) + "/" + files.length + "：" + file.name);
+            for (const file of files) {
                 await provider.uploadFile(file, selectedFolder || undefined);
                 uploaded += 1;
             }
@@ -127,7 +125,6 @@ export default function EagleLibraryPage() {
             setError(reason instanceof Error ? reason.message : "写入 Eagle 失败");
             if (uploaded) message.warning("已写入 " + uploaded + " 个文件，剩余文件未完成");
         } finally {
-            setProgress("");
             setWorking(false);
         }
     };

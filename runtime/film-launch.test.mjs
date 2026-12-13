@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Readable } from "node:stream";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { mkdtemp, mkdir, writeFile, unlink, rmdir } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
 import * as filmLaunch from "./film-launch.mjs";
@@ -9,6 +9,8 @@ import { filmHandler, filmRequest, filmModelReadiness, filmCodexOptions, filmRun
 import { CodexAppServer, codexThreadConfig } from "./codex-app-server.mjs";
 import { createFilmApprovals, filmMcpName } from "./film-approvals.mjs";
 import { quoteEasyframeFilmStep } from "./film-channel-quotes.mjs";
+
+const projectRoot = resolve(import.meta.dirname, "..");
 
 test("starts from an explicit script, scoped canvas and positive authorized budget", () => {
     const valid = { canvasId: "preview-canvas", script: "画家推开窗。", budgetLimit: 1600, authorized: true };
@@ -188,7 +190,7 @@ test("only a quoted native production step can spend within the authorized budge
 test("only the default ChatGPT connection in the preview uses the verified HTTPS transport", async () => {
     const options = (type, model_provider) => filmCodexOptions({
         request: async (method) => method === "account/read" ? { account: { type } } : { config: { model_provider } },
-    }, process.cwd());
+    }, projectRoot);
     const https = await options("chatgpt", null);
     const provider = https.mcpConfig.model_providers[https.modelProvider];
     assert.equal(provider.supports_websockets, false);
@@ -196,10 +198,10 @@ test("only the default ChatGPT connection in the preview uses the verified HTTPS
     const server = https.mcpConfig.mcp_servers[filmMcpName];
     assert.equal(server.default_tools_approval_mode, "prompt");
     assert.equal(server.command, process.execPath);
-    assert.equal(server.cwd, process.cwd());
-    assert.deepEqual(server.args, [join(process.cwd(), "canvas-agent", "dist", "index.js"), "mcp"]);
-    assert.equal(server.env.FRAMEFIELD_LOCAL_RUNTIME_CONFIG_DIR, join(process.cwd(), "canvas-agent-config"));
-    assert.equal(server.env.YINGCE_RUNTIME_ROOT, process.cwd());
+    assert.equal(server.cwd, projectRoot);
+    assert.deepEqual(server.args, [join(projectRoot, "canvas-agent", "dist", "index.js"), "mcp"]);
+    assert.equal(server.env.FRAMEFIELD_LOCAL_RUNTIME_CONFIG_DIR, join(projectRoot, "canvas-agent-config"));
+    assert.equal(server.env.YINGCE_RUNTIME_ROOT, projectRoot);
     for (const [type, configured] of [["apiKey", null], ["chatgpt", "custom"]]) {
         assert.equal((await options(type, configured)).modelProvider, undefined);
     }
@@ -210,7 +212,7 @@ test("a film thread disables unrelated integrations while retaining the scoped p
     const opts = await filmCodexOptions({ request: async method => {
         methods.push(method);
         return { config: { mcp_servers: { external: {}, [filmMcpName]: {} }, plugins: { "other@market": { enabled: true } } } };
-    } }, process.cwd(), { canvasId: "test-canvas", requireBuiltInImage: true, accountType: "chatgpt" });
+    } }, projectRoot, { canvasId: "test-canvas", requireBuiltInImage: true, accountType: "chatgpt" });
     assert.deepEqual(methods, ["config/read"]);
     assert.equal(opts.mcpConfig.mcp_servers.external.enabled, false);
     assert.equal(opts.mcpConfig.plugins["other@market"].enabled, false);
@@ -230,7 +232,7 @@ test("a new launcher can find the native run and rejects duplicate starts", asyn
         throw new Error(`Unexpected request ${url}`);
     });
     const origin = "http://127.0.0.1:18551";
-    const handle = filmHandler({ root: process.cwd(), port: 18551, uncertainFilmTask: ({ runId }) =>
+    const handle = filmHandler({ root: projectRoot, port: 18551, uncertainFilmTask: ({ runId }) =>
         runId === native.id && native.status === "repairing" ? { taskId: "original-task", errorCode: "upstream_timeout" } : null });
     const call = async (method, data) => {
         const req = Object.assign(Readable.from(data ? [Buffer.from(JSON.stringify(data))] : []), {
@@ -282,7 +284,7 @@ test("an exported but unverified film has a playable preview from its actual nat
         if (url.endsWith("/resources/rendered-video")) return Response.json({ data: { resource } });
         throw new Error(`Unexpected request ${url}`);
     });
-    const handle = filmHandler({ root: process.cwd(), port: 18551 });
+    const handle = filmHandler({ root: projectRoot, port: 18551 });
     const read = async () => {
         let data;
         await handle(new URL(`http://127.0.0.1:18551/api/portable/one-click-film?canvasId=${canvasId}`),
@@ -335,7 +337,7 @@ test("other canvases can identify the running job without receiving its approval
             capability: "video", supports: { capabilityRevisionKnown: true, pricingKnown: true },
         }] } });
     });
-    const fixture = await mkdtemp(join(process.cwd(), ".film-test-"));
+    const fixture = await mkdtemp(join(projectRoot, ".film-test-"));
     const configDir = join(fixture, "canvas-agent-config");
     const configFile = join(configDir, "canvas-agent.json");
     await mkdir(configDir);

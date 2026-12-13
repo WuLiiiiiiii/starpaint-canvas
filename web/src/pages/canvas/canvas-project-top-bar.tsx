@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { Bot, Clapperboard, CloudDownload, CopyPlus, Focus, FolderKanban, Gauge, Home, LayoutGrid, Menu, Pencil, Plus, Redo2, Save, Search, Trash2, Undo2, Upload } from "lucide-react";
 import { Button, Dropdown, Tooltip } from "antd";

@@ -11,7 +11,6 @@ import type {
     ResponseApiOutputItem,
     ResponseApiPayload,
     ResponseStreamState,
-    ResponseToolCall,
     ToolResponseResult,
 } from "@/services/api/image-contracts";
 

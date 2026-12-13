@@ -1,5 +1,4 @@
 import type { SrtEntry } from "@/types/timeline";
-import { serializeSrtEntries } from "./srt-parser";
 
 export const DEFAULT_MAX_CHARS_PER_ENTRY = 35;
 export const MIN_CHARS_PER_ENTRY = 20;

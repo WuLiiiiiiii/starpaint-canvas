@@ -100,13 +100,6 @@ export function ChannelSettingsPane({ onOpenModels, onOpenQuick, onOpenRunningHu
         updateChannel(channel.id, { apiFormat, interfaceType: undefined, baseUrl });
     };
 
-    const addChannel = () => {
-        const channel = createModelChannel({ name: `渠道 ${userChannels.length + 1}` });
-        updateChannels([...config.channels, channel]);
-        setNewChannelId(channel.id);
-        setEditingChannelId(channel.id);
-    };
-
     const closeChannelEditor = () => {
         setEditingChannelId(null);
         setNewChannelId(null);

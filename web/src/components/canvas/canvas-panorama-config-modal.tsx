@@ -1,6 +1,6 @@
-import { memo, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { Button, Input, Switch } from "antd";
-import { Check, Compass, Copy, Globe, Image as ImageIcon, Info, Plus, Search, Sparkles, X } from "lucide-react";
+import { Check, Compass, Copy, Globe, Image as ImageIcon, Plus, Search, Sparkles, X } from "lucide-react";
 
 import { AppModal } from "@/components/ui/product/app-modal";
 import { CanvasNodeType, type CanvasNodeData } from "@/types/canvas";
@@ -161,7 +161,6 @@ const PanoramaSetupForm = memo(
         const effectivePrompt = sourceMode === "image" ? prompt.trim() : prompt.trim() || defaultAiPrompt;
         const composed = sourceMode === "image" ? effectivePrompt : buildPanoramaPrompt(sourceMode, projection, effectivePrompt);
         const directReference = selectedReferences[0] ?? null;
-        const outputRatio = projection === "spherical" ? "2:1" : "4:1";
         const canSubmit = sourceMode === "ai" || Boolean(directReference);
 
         const handleSubmit = useCallback(() => {
@@ -461,8 +460,6 @@ const PanoramaSetupForm = memo(
                                     <div className="grid grid-cols-5 gap-2">
                                         {filteredReferences.map((image) => {
                                             const selected = draftSelectedIds.includes(image.id);
-                                            const failed = failedImages[image.id];
-                                            const loaded = loadedImages[image.id];
                                             return (
                                                 <button
                                                     key={image.id}
